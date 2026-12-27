@@ -1,0 +1,42 @@
+<svg viewBox="0 0 360 296" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <pattern id="lanes" patternUnits="userSpaceOnUse" width="134" height="100" patternTransform="rotate(-8)">
+      <rect width="134" height="100" fill="#f3f1e9"/>
+      <path d="M0 2h134M2 0v100M50 0v100M0 65h51M50 42h84M87 42v58M105 0v42" stroke="#fff" stroke-width="5"/>
+      <path d="M9 7h35v29H9zM56 8h14v26H56zM95 51h31v41H95zM9 71h33v20H9z" fill="#e8e7e3"/>
+      <path d="M2 45h48M52 75h35" stroke="#fff" stroke-width="3"/>
+    </pattern>
+    <g id="pin">
+      <path d="M0 1c-2 0-14-13.3-14-22a14 14 0 0 1 28 0C14-12.3 2 1 0 1Z" fill="#116bff" stroke="white" stroke-width="2.3"/>
+    </g>
+    <path id="walk" d="M199 101l3 13q1 6-5 7l-48 7q-5 1-4 6l4 24q1 4 6 3l34-5q6-1 7 4l5 38q1 6 6 5l35-5q5-1 6 5l4 24"/>
+  </defs>
+  <rect width="360" height="296" fill="url(#lanes)"/>
+  <path fill="#beebbc" d="m106 0 16 110 162-23-12-87zM0 197l60-8 11 78-71 16zm286 7 74-12v104h-64zM0 0h49l11 40L0 52z"/>
+  <path fill="#ace1a9" d="m127 0 6 55 44-6-8-49zm94 0 5 30 33-4-3-26zM0 216l31-6 8 45-39 7zm318 21 42-8v67h-36z"/>
+  <path stroke="#a5dafe" stroke-width="8" d="M58-6 95 296M-4 196l368-53M215 95l28 203M288 0l16 122 8 21M0 55l121-17M0 266l367-54"/>
+  <path d="M139 52q17 16 35 3l8 12 15-6 11 5q-12 26-46 15l-8 12-14-4 9-14zm68-25 21 6 13-6 13 6-7 19-31 5-5-18-12 7z" fill="#92d7fa"/>
+  <path d="M-5 134 370 81M-8 191l377-54M95-10l41 320M169 111l23 190M217-2l12 102M268-30l51 336M-10 272l377-53" stroke="#fff" stroke-width="11"/>
+  <path d="M-4 136 369 82M99-17l42 318M-9 275l378-53" stroke="#ffdb91" stroke-width="4"/>
+  <path d="m78 141 74-11 4 32-74 11z" fill="#f2dbc9"/>
+  <g fill="#89929d" font-size="9" font-family="Microsoft YaHei, sans-serif">
+    <text transform="translate(23,129) rotate(-8)">西北街</text>
+    <text transform="translate(68,208) rotate(82)">临顿路</text>
+    <text transform="translate(275,166) rotate(82)">平江河</text>
+    <text transform="translate(85,257) rotate(-8)">白塔东路</text>
+    <text transform="translate(305,88) rotate(-8)">东北街</text>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use href="#walk" stroke="#fff" stroke-width="9"/>
+    <use href="#walk" stroke="#1775ff" stroke-width="5.5"/>
+  </g>
+  <use href="#pin" x="199" y="102"/>
+  <use href="#pin" x="149" y="159"/>
+  <use href="#pin" x="252" y="227"/>
+  <g font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#fff" text-anchor="middle">
+    <text x="199" y="87">1</text><text x="149" y="144">2</text><text x="252" y="212">3</text>
+  </g>
+  <g font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="bold" fill="#20344d" stroke="white" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+    <text x="219" y="88">拙政园</text><text x="128" y="151" text-anchor="end">苏州博物馆</text><text x="272" y="209">平江路</text>
+  </g>
+</svg>

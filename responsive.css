@@ -1,0 +1,197 @@
+/* 在线试算 */
+body:has(dialog[open]) {overflow: hidden}
+dialog {
+  border: 0; width: min(92vw,620px); padding: 0;
+  max-height: 88vh; max-height: 88dvh; overflow: auto; overscroll-behavior: contain;
+  border-radius: 28px; background: white; color: var(--ink); box-shadow: 0 20px 80px #00204845;
+}
+dialog[open] {animation: appear .22s ease-out}
+dialog::backdrop {background: #07244866; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px)}
+.dialog-body {padding: 26px 30px}
+.dialog-title, .dialog-actions, .form-row, .input-group {display: flex; align-items: center; gap: 12px}
+.dialog-title, .dialog-actions {justify-content: space-between}
+.dialog-title h2 {font-family: inherit; font-size: 24px}
+.dialog-title .icon-btn {background: #eef4fb; width: 36px; height: 36px}
+.dialog-body .btn {height: 44px; font-size: 15px; padding: 0 20px}
+.subtle {color: var(--muted); font-size: 14px; margin: 8px 0 20px; line-height: 1.6}
+.dialog-body label {font-weight: 600; font-size: 15px}
+.dialog-body input, .dialog-body textarea {
+  color: inherit; background: #fff; border: 1px solid #c5d9ed; padding: 9px 10px; height: 42px; border-radius: 11px;
+  min-width: 0; font-size: 15px; font-family: inherit; line-height: 22px;
+}
+.dialog-body input:focus, .dialog-body textarea:focus {outline: 2px solid var(--blue); outline-offset: 0}
+.input-group {margin-top: 9px}
+textarea {width: 100%; resize: vertical; min-height: 42px; max-height: 120px}
+.pale {background: #e3f1ff; color: #0759be}
+.form-row {margin: 12px 0}
+#delay {margin-left: auto}
+.edit-stop {padding: 14px; margin-bottom: 8px; border-radius: 16px; background: #f3f8fe}
+.stop-name {display: flex; align-items: center; gap: 10px}
+.stop-name span {display: grid; place-items: center; font-size: 14px; font-weight: 700; color: white; background: var(--blue); width: 23px; height: 23px; flex-shrink: 0; border-radius: 50%}
+.stop-name input {flex-grow: 1; font-weight: 600}
+.stop-name button {height: 32px; width: 32px; color: #586f87}
+.stop-fields {display: grid; gap: 10px; grid-template-columns: 1fr 1fr 1.12fr; margin: 12px 0 8px}
+.stop-fields label {font-size: 13px; color: #49617b; font-weight: 500}
+.stop-fields input {display: block; margin-top: 5px; width: 100%}
+.stop-fields input:disabled {background: #e9eff7; color: #849ab1; border-color: transparent}
+.stop-result {font-size: 13px; line-height: 1.65; color: #345a87; font-variant-numeric: tabular-nums}
+.warning {color: #b34200 !important}
+#plan-summary {font-size: 15px; margin-top: 10px; font-weight: 600}
+.dialog-actions {padding-top: 18px; margin-top: 16px; border-top: 1px solid var(--line)}
+#itinerary {width: min(92vw,480px)}
+#itinerary-text {white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font: 15px/1.7 inherit; font-family: inherit; font-size: 15px; line-height: 1.7; color: #264469; margin: 20px 0}
+.copy-message {font-size: 14px; color: var(--blue); text-align: right}
+.copy-message:not(:empty) {margin-top: 12px}
+
+@media (min-width: 951px) and (max-height: 760px) {
+  .hero {min-height: 655px}
+  .hero-copy {top: 40%}
+  .showcase {width: min(38.2vh,24vw); min-width: 256px; top: 53.5%}
+  h1 {font-size: clamp(52px,8.5vh,64px)}
+  .hero-copy p {font-size: 16px; margin: 18px 0 24px}
+  .hero-buttons .btn {height: 50px; font-size: 16px}
+  .site-header {padding-top: 16px}
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  :root {--bar-width: 89%}
+  .hero-inner {width: 85%}
+  .showcase {right: 1%}
+  .flight {width: 21%; left: 38%}
+  .hero-copy p {font-size: 16px}
+  .hero-buttons .btn {height: 52px; min-width: 0; padding: 0 24px}
+  .feature-layout {grid-template-columns: 44% 53%}
+  .feature-options button {padding: 18px 12px; gap: 12px}
+  .demo-layout {grid-template-columns: 42% 55%}
+  .sample {padding: 20px 15px; font-size: 14px}
+  .sample b {font-size: 16px}
+  .wrap {width: 88%}
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  nav {gap: 20px}
+  nav a {font-size: 15px}
+  .brand {font-size: 24px}
+  .brand svg {width: 35px}
+  .nav-cta {padding: 0 16px; height: 42px}
+  .hero {min-height: 690px; max-height: 980px; background-size: auto 100%; background-position: 38% bottom}
+  .hero-inner {width: 89%}
+  .hero-copy {top: 42%}
+  .hero-copy p {font-size: 1.76vw}
+  h1 {font-size: 6vw}
+  .showcase {width: 33.5vw; right: 0}
+  .flight {top: 24%; left: 37%}
+  .hero-buttons {gap: 10px}
+  .hero-buttons .btn {font-size: 15px; height: 46px; padding: 0 20px}
+  .feature-options button {grid-template-columns: auto 1fr}
+  .feature-options button>.icon {display: none}
+  .feature-options .detail {font-size: 14px}
+  .feature-options .tile {height: 42px; width: 42px; font-size: 18px}
+  .demo-copy h2+p {font-size: 15px}
+  .demo-board {padding: 20px}
+  .demo-stop img {width: 48px; height: 48px}
+  .demo-stop b {font-size: 15px}
+  .demo-stop time {font-size: 19px}
+  .demo-stop small, .verdict {font-size: 13px}
+}
+
+@media (max-width: 760px) {
+  :root {--bar-width: 89%}
+  .site-header {padding-top: max(14px, env(safe-area-inset-top))}
+  .site-header.floating {padding-top: 8px}
+  .bar, .floating .bar {height: 52px}
+  .floating .bar {padding: 0 7px 0 16px}
+  .brand, .floating .brand {font-size: 23px; gap: 6px}
+  .brand svg, .floating .brand svg {width: 32px; height: 32px}
+  .nav-cta {height: 36px; font-size: 14px; padding: 0 14px; gap: 3px}
+  .menu {display: inline-flex; margin-left: 5px; font-size: 20px}
+  nav, .floating nav {
+    display: none; position: absolute; top: calc(100% + 9px); right: 4%; color: var(--ink); width: 190px;
+    border: 1px solid white; background: #fffffff5; border-radius: 22px;
+    box-shadow: 0 15px 40px #04204829; padding: 10px 0; gap: 0;
+  }
+  nav.open {display: grid}
+  nav a, .floating nav a {text-shadow: none; font-size: 16px; padding: 14px 24px}
+  nav a[aria-current] {color: var(--blue)}
+  nav a:after {display: none}
+  .hero {height: 930px; min-height: 0; background-size: auto 100%; background-position: 39% bottom}
+  .hero-inner {width: 90%}
+  .hero-copy {top: 112px; left: 0; transform: none; width: 100%; text-align: center}
+  h1 {font-size: clamp(40px,10.6vw,60px); line-height: 1.23; padding-left: .48em}
+  .flight {width: min(27%,145px); top: 93px; left: 72%}
+  .hero-copy p {font-size: clamp(13px,3.55vw,16px); margin: 19px 0 24px; letter-spacing: -.025em}
+  .hero-buttons {justify-content: center; gap: 12px}
+  .hero-buttons .btn {height: 48px; font-size: 16px; padding: 0 19px; min-width: 0}
+  .showcase {top: auto; bottom: 60px; left: 50%; right: auto; transform: translateX(-50%); width: 244px}
+  .explore {bottom: 12px; width: 35px; height: 35px; left: calc(50% - 17.5px)}
+  .explore .icon {width: 21px}
+  .block {padding: 72px 0; scroll-margin-top: 30px}
+  .wrap {width: min(88%,520px)}
+  .feature-layout, .demo-layout {grid-template-columns: 1fr; gap: 26px}
+  h2 {font-size: clamp(28px,7vw,39px)}
+  .section-heading {margin-bottom: 32px}
+  .eyebrow {font-size: 14px}
+  .feature-options {gap: 4px}
+  .feature-options button {padding: 13px 12px; gap: 12px; border-radius: 16px}
+  .feature-options strong {font-size: 17px}
+  .feature-options .detail {font-size: 14px}
+  .feature-options .tile {width: 38px; height: 38px; border-radius: 12px; font-size: 16px}
+  .slide {min-height: 315px; border-radius: 26px}
+  .sample {padding: 17px 14px; font-size: 13px; gap: 12px}
+  .sample b {font-size: 16px}
+  .sample ol {font-size: 12px; gap: 6px}
+  .sample li {padding: 5px 6px}
+  .demo-copy h2+p {margin: 15px 0 20px; font-size: 15px}
+  .steps {flex-direction: row; gap: 5px}
+  .steps button {font-size: clamp(12px,3.35vw,16px); padding: 0 8px; min-height: 42px; flex-grow: 1; justify-content: center; white-space: nowrap}
+  .steps button span {display: none}
+  .demo-board {padding: 22px 18px; border-radius: 24px}
+  .board-title {padding-bottom: 10px}
+  .board-title strong {font-size: 20px}
+  .demo-stop {gap: 10px; margin-top: 16px}
+  .demo-stop img {width: 48px; height: 48px; border-radius: 10px}
+  .demo-stop time {font-size: 18px}
+  .demo-stop b {font-size: 15px}
+  .demo-stop small {font-size: 12px}
+  .verdict {font-size: 13px; padding: 12px; gap: 5px}
+  .demo-note {font-size: 12px}
+  .faq h2 {margin-bottom: 22px}
+  summary {font-size: 16px; line-height: 1.6; padding: 20px 0}
+  details p {font-size: 15px; padding-right: 12px}
+  .end {padding: 42px 0 145px; background-size: cover}
+  .end .btn {height: 48px; font-size: 16px}
+  footer {padding: 19px 6%}
+}
+@media (min-width: 481px) and (max-width: 760px) {
+  .hero {height: 1060px}
+  .showcase {width: 268px}
+}
+@media (max-width: 480px) {
+  .hero {height: clamp(834px,100svh,930px)}
+  .hero-copy {top: 100px}
+  .flight {top: 84px}
+  .showcase {width: min(60vw,calc((clamp(834px,100svh,930px) - 426px) * .484)); bottom: 59px}
+  .dialog-body {padding: 20px 15px}
+  .dialog-body .btn {font-size: 14px; padding: 0 14px}
+  .dialog-body input, .dialog-body textarea {font-size: 16px; padding: 8px 5px}
+  .dialog-body label {font-size: 14px}
+  .edit-stop {padding: 10px}
+  .input-group, .form-row, .stop-fields, .dialog-actions {gap: 6px}
+  .stop-fields {grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
+  .stop-fields label, .text-btn {font-size: 12px}
+  .stop-result {font-size: 12px}
+  #delay .icon {display: none}
+}
+@media (max-width: 374px) {
+  .hero-copy p {font-size: 3.48vw}
+  .hero-buttons .btn {font-size: 14px; padding: 0 15px}
+  .hero-copy h1 {font-size: 10.9vw}
+  .demo-stop img {width: 38px; height: 38px}
+  .demo-stop small {font-size: 11px}
+  .steps button {padding: 0 4px}
+  .stop-fields label {font-size: 11px}
+  #delay {font-size: 11px}
+  .dialog-body {padding: 20px 10px}
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {scroll-behavior: auto}
+  *, *:before, *:after {animation: none !important; transition: none !important}
+}
