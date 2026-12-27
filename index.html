@@ -10,21 +10,20 @@
   <meta property="og:image" content="https://hiupac.github.io/xingjian/assets/suzhou.webp">
   <meta property="og:url" content="https://hiupac.github.io/xingjian/">
   <title>行笺 · 旅行行程规划助手</title>
-  <link rel="icon" href="./assets/brand.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/logo.png">
   <link rel="preload" as="image" href="./assets/suzhou.webp">
   <link rel="preload" as="font" type="font/woff2" href="./assets/title.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <link rel="stylesheet" href="./responsive.css?v=2">
-  <script type="module" src="./main.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./responsive.css?v=3">
+  <link rel="stylesheet" href="./story.css?v=3">
+  <script type="module" src="./main.js?v=3"></script>
 </head>
 <body>
   <header class="site-header" id="header">
     <div class="bar">
       <a class="brand" href="#home" aria-label="行笺首页">
-        <svg viewBox="0 0 48 44" aria-hidden="true">
-          <path fill="currentColor" d="M2 17.8 43.7 2.4c1.4-.5 2.8.7 2.4 2.2l-9.6 35.3c-.4 1.6-2.4 2.2-3.7 1.2L20 31.3 37.7 10 14.4 27 2 21.1a1.8 1.8 0 0 1 0-3.3Z"/>
-          <path fill="currentColor" d="m14.3 30.2 4.1 3.1-4.1 6z"/>
-        </svg>
+        <img src="./assets/logo.png" width="44" height="44" alt="">
         行笺
       </a>
       <nav aria-label="主导航" id="navigation">
@@ -41,110 +40,140 @@
     </div>
   </header>
   <main>
-    <section class="hero" id="home" aria-labelledby="tagline">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1 id="tagline">行程有变，<br>旅行依然<span>从容<svg viewBox="0 0 186 20" aria-hidden="true"><path d="M4 14Q92-6 181 9q5 1 3 5c-1 2-4 2-7 2Q106 6 8 20q-9 1-4-6Z" fill="#ffcd30"/></svg></span>。</h1>
-          <p>把朋友发来的攻略变成一天的路线。<br>行笺帮你算好每一站的时间，留足赴约的余地。</p>
-          <div class="hero-buttons">
-            <button class="btn primary" data-planner>开始规划 <i data-icon="arrow-right"></i></button>
-            <a class="btn glass" href="#demo" id="play-demo"><i data-icon="circle-play"></i> 观看演示</a>
+    <div class="story" data-page="home">
+      <section class="hero" id="home" aria-labelledby="tagline">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <h1 id="tagline">行程有变，<br>旅行依然<span>从容<svg viewBox="0 0 186 20" aria-hidden="true"><path d="M4 14Q92-6 181 9q5 1 3 5c-1 2-4 2-7 2Q106 6 8 20q-9 1-4-6Z" fill="#ffcd30"/></svg></span>。</h1>
+            <p>把朋友发来的攻略变成一天的路线。<br>行笺帮你算好每一站的时间，留足赴约的余地。</p>
+            <div class="hero-buttons">
+              <button class="btn primary" data-planner>开始规划 <i data-icon="arrow-right"></i></button>
+              <a class="btn glass" href="#demo" id="play-demo"><i data-icon="circle-play"></i> 观看演示</a>
+            </div>
+          </div>
+          <img class="flight" src="./assets/flight.svg" alt="">
+        </div>
+        <a href="#features" class="explore glass" aria-label="探索功能亮点"><i data-icon="chevron-down"></i></a>
+      </section>
+
+      <section class="features" id="features" aria-label="功能亮点">
+        <div class="feature-stage">
+          <div class="feature-copy">
+            <div class="feature-options" role="group" aria-label="滚动浏览或点选功能">
+              <button aria-pressed="true" aria-controls="import">
+                <span class="chapter"><i data-icon="clipboard-paste"></i> 导入攻略 <span>01 / 03</span></span>
+                <strong>一句话导入攻略</strong>
+                <span class="detail">粘贴朋友发来的地名，行笺在本机整理成清单。遇到「苏博」这样的简称，先选对场馆再加入。</span>
+              </button>
+              <button aria-pressed="false" aria-controls="route">
+                <span class="chapter"><i data-icon="map-pinned"></i> 规划路线 <span>02 / 03</span></span>
+                <strong>算好路上的时间</strong>
+                <span class="detail">用高德地图核对地点、查看步行路线。想沿途拍照？也可以按自己的步速，手填每段用时。</span>
+              </button>
+              <button aria-pressed="false" aria-controls="versions">
+                <span class="chapter"><i data-icon="history"></i> 调整行程 <span>03 / 03</span></span>
+                <strong>计划随时可以改</strong>
+                <span class="detail">固定预约时间，晚出发就比较新旧安排。确认后再保存，原计划也能在历史版本里找到。</span>
+              </button>
+            </div>
           </div>
         </div>
-        <img class="flight" src="./assets/flight.svg" alt="">
-        <div class="showcase">
-          <div class="phone" aria-label="行笺应用界面示例">
-            <div class="screen">
-              <div class="status" aria-hidden="true">
-                <b>9:41</b><span class="island"></span>
-                <svg viewBox="0 0 74 14" fill="currentColor"><path d="M0 8h3.5v6H0zM5 6h3.5v8H5zM10 3h3.5v11H10zM15 0h3.5v14H15z"/><path d="M23 4q10-8 20 0l-2.5 2.5q-7.5-6.5-15 0zm4 4q6-5 12 0l-2.5 2.4q-3.5-3-7 0zm4 4q2-2 4 0l-2 2z"/><rect x="48" y=".8" width="23" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="50" y="2.8" width="19" height="8" rx="1.4"/><path d="M73 4q3 3 0 6z"/></svg>
-              </div>
-              <div class="phone-head">
-                <button class="icon-btn" data-planner aria-label="编辑苏州一日游"><i data-icon="chevron-left"></i></button>
-                <strong>苏州一日游</strong>
-                <button class="icon-btn" id="share-sample" aria-label="分享苏州示例行程"><i data-icon="share"></i></button>
-              </div>
-              <img class="map" src="./assets/route.svg" alt="示意路线：拙政园、苏州博物馆、平江路">
-              <div class="phone-sheet">
-                <div class="sheet-head"><b>今日行程</b><span><i data-icon="sun"></i> 晴 26°C</span></div>
-                <div class="phone-list">
-                  <div class="phone-place">
-                    <time>09:00</time><div><b>拙政园</b><small>游览 60 分钟</small></div>
-                    <img src="./assets/garden.webp" alt="">
+        <!-- 机身与状态栏从首屏一直保留到功能介绍结束。 -->
+        <div class="device-track">
+          <div class="device-viewport">
+            <div class="showcase feature-slides">
+              <div class="phone" role="group" aria-label="行笺应用界面示例">
+                <div class="screen">
+                  <div class="status" aria-hidden="true">
+                    <b>9:41</b><span class="island"></span>
+                    <svg viewBox="0 0 74 14" fill="currentColor"><path d="M0 8h3.5v6H0zM5 6h3.5v8H5zM10 3h3.5v11H10zM15 0h3.5v14H15z"/><path d="M23 4q10-8 20 0l-2.5 2.5q-7.5-6.5-15 0zm4 4q6-5 12 0l-2.5 2.4q-3.5-3-7 0zm4 4q2-2 4 0l-2 2z"/><rect x="48" y=".8" width="23" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="50" y="2.8" width="19" height="8" rx="1.4"/><path d="M73 4q3 3 0 6z"/></svg>
                   </div>
-                  <div class="walking"><i data-icon="footprints"></i> 步行 10 分钟</div>
-                  <div class="phone-place">
-                    <time>10:20</time><div><b>苏州博物馆</b><small class="fixed"><i data-icon="clock-3"></i> 固定预约</small></div>
-                    <img src="./assets/museum.webp" alt="">
+                  <div id="overview">
+                    <div class="phone-head">
+                      <button class="icon-btn" data-planner aria-label="编辑苏州一日游"><i data-icon="chevron-left"></i></button>
+                      <strong>苏州一日游</strong>
+                      <button class="icon-btn" id="share-sample" aria-label="分享苏州示例行程"><i data-icon="share"></i></button>
+                    </div>
+                    <img class="map" src="./assets/route.svg" alt="示意路线：拙政园、苏州博物馆、平江路">
+                    <div class="phone-sheet">
+                      <div class="sheet-head"><b>今日行程</b><span><i data-icon="sun"></i> 晴 26°C</span></div>
+                      <div class="phone-list">
+                        <div class="phone-place">
+                          <time>09:00</time><div><b>拙政园</b><small>游览 60 分钟</small></div>
+                          <img src="./assets/garden.webp" alt="">
+                        </div>
+                        <div class="walking"><i data-icon="footprints"></i> 步行 10 分钟</div>
+                        <div class="phone-place">
+                          <time>10:20</time><div><b>苏州博物馆</b><small class="fixed"><i data-icon="clock-3"></i> 固定预约</small></div>
+                          <img src="./assets/museum.webp" alt="">
+                        </div>
+                        <div class="walking"><i data-icon="footprints"></i> 步行 20 分钟</div>
+                        <div class="phone-place">
+                          <time>11:40</time><div><b>平江路</b><small>游览 60 分钟</small></div>
+                          <img src="./assets/pingjiang.webp" alt="">
+                        </div>
+                      </div>
+                      <a class="adjust" href="#demo"><i data-icon="route"></i> 调整行程</a>
+                    </div>
                   </div>
-                  <div class="walking"><i data-icon="footprints"></i> 步行 20 分钟</div>
-                  <div class="phone-place">
-                    <time>11:40</time><div><b>平江路</b><small>游览 60 分钟</small></div>
-                    <img src="./assets/pingjiang.webp" alt="">
+
+                  <div class="slide" id="import" hidden>
+                    <div class="app-title"><i data-icon="chevron-left"></i>导入攻略<i data-icon="clipboard-paste"></i></div>
+                    <div class="paste-note">
+                      <img src="./assets/garden.webp" alt="">
+                      <div><small>苏州一日游</small><b>拙政园、苏博、平江路</b></div>
+                    </div>
+                    <div class="recognised"><i data-icon="circle-check"></i> 本地识别完成</div>
+                    <div class="view-caption"><b>地点清单</b><small>已选 3 站</small></div>
+                    <ul class="spots">
+                      <li><img src="./assets/garden.webp" alt=""><div>拙政园<small>姑苏区 · 园林</small></div><i data-icon="circle-check"></i></li>
+                      <li><img src="./assets/museum.webp" alt=""><div>苏州博物馆本馆<small>姑苏区 · 博物馆</small></div><i data-icon="circle-check"></i></li>
+                      <li><img src="./assets/pingjiang.webp" alt=""><div>平江路<small>姑苏区 · 历史街区</small></div><i data-icon="circle-check"></i></li>
+                    </ul>
+                    <button class="screen-action" data-planner>试试导入攻略 <i data-icon="arrow-right"></i></button>
+                  </div>
+
+                  <div class="slide" id="route" hidden>
+                    <div class="app-title"><i data-icon="chevron-left"></i>步行路线<i data-icon="map-pinned"></i></div>
+                    <img class="route-preview" src="./assets/route.svg" alt="苏州一日游路线示意">
+                    <div class="route-panel">
+                      <div class="view-caption"><b>分段用时</b><small>共 30 分钟</small></div>
+                      <div class="leg"><i data-icon="footprints"></i><div>拙政园 → 苏州博物馆<small>手填 · 10 分钟</small></div></div>
+                      <div class="leg"><i data-icon="footprints"></i><div>苏州博物馆 → 平江路<small>手填 · 20 分钟</small></div></div>
+                    </div>
+                    <button class="screen-action" data-planner>试算路程用时 <i data-icon="arrow-right"></i></button>
+                  </div>
+
+                  <div class="slide" id="versions" hidden>
+                    <div class="app-title"><i data-icon="chevron-left"></i>比较调整方案<i data-icon="history"></i></div>
+                    <div class="booking">
+                      <img src="./assets/museum.webp" alt="">
+                      <div><i data-icon="clock-3"></i>10:20 预约 · 苏州博物馆本馆</div>
+                    </div>
+                    <div class="view-caption"><b>晚出发 30 分钟</b></div>
+                    <div class="choice"><b>保持原安排</b><span>迟到 20 分钟</span><small>游园 60 分钟 · 10:40 到馆</small></div>
+                    <div class="choice best"><b>缩短自由游览</b><span>提前 10 分钟</span><small>游园 30 分钟 · 10:10 到馆</small></div>
+                    <a class="screen-action" href="#demo">对比三种方案 <i data-icon="arrow-right"></i></a>
                   </div>
                 </div>
-                <a class="adjust" href="#demo"><i data-icon="route"></i> 调整行程</a>
+              </div>
+              <div class="callouts" aria-hidden="true" hidden>
+                <span class="bubble"><i data-icon="clipboard-paste"></i>粘贴一段攻略</span>
+                <span class="bubble"><i data-icon="circle-check"></i>识别出 3 个地点</span>
+              </div>
+              <div class="callouts" aria-hidden="true" hidden>
+                <span class="bubble"><i data-icon="footprints"></i>步行 10 分钟</span>
+                <span class="bubble"><i data-icon="map-pinned"></i>平江路</span>
+              </div>
+              <div class="callouts" aria-hidden="true" hidden>
+                <span class="bubble"><i data-icon="clock-3"></i>晚出发半小时</span>
+                <span class="bubble"><i data-icon="circle-check"></i>仍能提前 10 分钟</span>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <a href="#features" class="explore glass" aria-label="探索功能亮点"><i data-icon="chevron-down"></i></a>
-    </section>
-
-    <section class="features block" id="features" aria-labelledby="feature-heading">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">功能亮点</p>
-          <h2 id="feature-heading">从一行攻略，到一日行程。</h2>
-        </div>
-        <div class="feature-layout">
-          <div class="feature-options" role="group" aria-label="查看不同功能">
-            <button aria-pressed="true" aria-controls="import">
-              <span class="tile"><i data-icon="clipboard-paste"></i></span>
-              <span><strong>一句话导入攻略</strong><span class="detail">粘贴朋友发来的地名，行笺在本机把它们整理成清单。遇到简称，先选对场馆再加入。</span></span>
-              <i data-icon="chevron-right"></i>
-            </button>
-            <button aria-pressed="false" aria-controls="route">
-              <span class="tile"><i data-icon="map-pinned"></i></span>
-              <span><strong>算好路上的时间</strong><span class="detail">用高德地图核对地点、查看步行路线。想沿途拍照？也可以按自己的步速，手填每段用时。</span></span>
-              <i data-icon="chevron-right"></i>
-            </button>
-            <button aria-pressed="false" aria-controls="versions">
-              <span class="tile"><i data-icon="history"></i></span>
-              <span><strong>计划随时可以改</strong><span class="detail">固定预约时间，临时有变就比较新旧安排。确认后再保存，原计划也能在历史版本里找到。</span></span>
-              <i data-icon="chevron-right"></i>
-            </button>
-          </div>
-          <div class="feature-slides">
-            <div id="import" class="slide">
-              <img src="./assets/garden.webp" alt="荷塘边的拙政园亭台" loading="lazy">
-              <div class="glass sample">
-                <b>拙政园、苏博、平江路</b>
-                <div><i data-icon="circle-check"></i> 已识别 3 个地点</div>
-                <ol><li>拙政园</li><li>苏州博物馆本馆</li><li>平江路</li></ol>
-              </div>
-            </div>
-            <div id="route" class="slide" hidden>
-              <img src="./assets/pingjiang.webp" alt="平江路水巷" loading="lazy">
-              <div class="glass sample">
-                <b>苏州博物馆本馆 <i data-icon="arrow-right"></i> 平江路</b>
-                <div><i data-icon="footprints"></i> 步行 · 手填用时</div>
-                <strong>20 分钟</strong>
-              </div>
-            </div>
-            <div id="versions" class="slide" hidden>
-              <img src="./assets/museum.webp" alt="苏州博物馆庭院" loading="lazy">
-              <div class="glass sample">
-                <b><i data-icon="history"></i> 历史版本</b>
-                <p>原计划　09:00 出发 · 游园 60 分钟</p>
-                <div>新安排　09:30 出发 · 游园 30 分钟</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="demo block" id="demo" aria-labelledby="demo-heading">
       <div class="wrap demo-layout">
@@ -178,7 +207,7 @@
           <div class="app-preview" aria-live="polite">
             <div id="reminders" class="app-panel">
               <div class="notice glass">
-                <img src="./assets/brand.svg" alt="">
+                <img src="./assets/logo.png" alt="">
                 <div><b>苏州博物馆本馆</b><span>距离 10:20 的预约还有 30 分钟</span></div>
                 <time>09:50</time>
               </div>

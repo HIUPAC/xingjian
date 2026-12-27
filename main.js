@@ -27,30 +27,84 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-function syncHeader() {
-  $('#header').classList.toggle('floating', window.scrollY > 60);
-  const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * 0.36);
-  links.forEach((link, i) => {
-    if (i === current) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}
-syncHeader();
-window.addEventListener('scroll', syncHeader, { passive: true });
-window.addEventListener('resize', syncHeader);
+const story = $('.story');
+const features = $('#features');
+const stage = $('.feature-stage');
+const options = $$('.feature-options button');
+const screens = options.map(btn => document.getElementById(btn.getAttribute('aria-controls')));
+const callouts = $$('.feature-slides .callouts');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let activePage = -1;
+let lastProgress = -1;
 
-for (const group of $$('.feature-options, .app-options')) {
-  const buttons = [...group.querySelectorAll('button')];
-  buttons.forEach((button, index) => {
-    button.onclick = () => {
-      group.style.setProperty('--selected', index * 100 + '%');
-      for (const item of buttons) {
-        item.setAttribute('aria-pressed', item === button);
-        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
-      }
-    };
+// 机身由 sticky 定位。进度只取决于当前滚动位置，触摸滑动、回滚和跳转共用同一状态。
+function showPage(page) {
+  if (page === activePage) return;
+  story.dataset.direction = page > activePage ? 'down' : 'up';
+  activePage = page;
+  story.dataset.page = screens[page]?.id ?? 'home';
+  $('#overview').hidden = page !== -1;
+  options.forEach((btn, i) => {
+    const offset = i - Math.max(0, page);
+    btn.setAttribute('aria-pressed', offset === 0);
+    btn.dataset.offset = offset;
+    screens[i].hidden = i !== page;
+    callouts[i].hidden = i !== page;
   });
 }
+function syncView() {
+  const { top, height } = features.getBoundingClientRect();
+  const viewport = stage.offsetHeight;
+  const progress = Math.min(1, Math.max(0, -top / Math.max(1, height - viewport)));
+  const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * 0.36);
+  if (progress !== lastProgress) {
+    lastProgress = progress;
+    story.style.setProperty('--drift', (progress - .5).toFixed(4));
+  }
+  story.classList.toggle('in-features', top <= viewport * .06);
+  showPage(top > viewport * .45 ? -1 : Math.round(progress * (options.length - 1)));
+  $('#header').classList.toggle('floating', window.scrollY > 60);
+  links.forEach((link, i) => {
+    if (i === current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    else if (i !== current) link.removeAttribute('aria-current');
+  });
+}
+let scheduled = false;
+function scheduleView() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => {
+    scheduled = false;
+    syncView();
+  });
+}
+syncView();
+window.addEventListener('scroll', scheduleView, { passive: true });
+window.addEventListener('resize', scheduleView);
+window.addEventListener('pageshow', scheduleView);
+
+options.forEach((button, index) => {
+  button.onclick = () => {
+    const { top, height } = features.getBoundingClientRect();
+    const distance = height - stage.offsetHeight;
+    window.scrollTo({
+      top: scrollY + top + distance * index / (options.length - 1),
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    });
+    if (reducedMotion.matches) syncView();
+  };
+});
+
+const appOptions = $$('.app-options button');
+appOptions.forEach((button, index) => {
+  button.onclick = () => {
+    $('.app-options').style.setProperty('--selected', index * 100 + '%');
+    for (const item of appOptions) {
+      item.setAttribute('aria-pressed', item === button);
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+    }
+  };
+});
 
 // 演示和在线规划共用同一套时间计算。
 const sample = [

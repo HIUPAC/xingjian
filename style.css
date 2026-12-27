@@ -71,7 +71,7 @@ svg {display: block; flex-shrink: 0}
   transition: width .35s, max-width .35s, padding .35s, background-color .2s, height .35s;
 }
 .brand {font: 800 29px/1 var(--display); gap: 9px; letter-spacing: .04em}
-.brand svg {width: 42px; height: 42px}
+.brand img {width: 44px; height: auto; border-radius: 28%; box-shadow: 0 2px 7px #1a386d1c}
 nav {gap: clamp(28px,3.4vw,64px)}
 nav a {position: relative; font-size: 17px; font-weight: 600; padding: 10px 0; text-shadow: 0 1px 6px #15569a35; white-space: nowrap}
 nav a:after {content: ""; position: absolute; bottom: 0; left: 50%; width: 1.25em; height: 3px; border-radius: 2em; background: currentColor; transform: translateX(-50%) scaleX(0); transition: transform .2s}
@@ -85,7 +85,7 @@ nav a[aria-current]:after, nav a:hover:after {transform: translateX(-50%) scaleX
   backdrop-filter: blur(24px) saturate(165%); -webkit-backdrop-filter: blur(24px) saturate(165%);
 }
 .floating .brand {font-size: 23px}
-.floating .brand svg {width: 34px; color: var(--blue)}
+.floating .brand img {width: 36px}
 .floating nav {gap: clamp(20px, 3vw, 44px)}
 .floating nav a {text-shadow: none; font-size: 16px}
 .floating nav a[aria-current] {color: var(--blue)}
@@ -165,32 +165,11 @@ h1 span svg {position: absolute; z-index: -1; left: -4%; bottom: -.045em; width:
 /* 产品内容 */
 .block {padding: clamp(88px,9vw,160px) 0; scroll-margin-top: 38px}
 .wrap {width: min(82%,1150px); margin: 0 auto}
-.section-heading {text-align: center; margin-bottom: 64px}
 .eyebrow {color: var(--blue); font-weight: 700; letter-spacing: .08em; margin-bottom: 14px}
 h2 {font-size: clamp(36px,3.5vw,56px); line-height: 1.3; letter-spacing: -.035em}
-.feature-layout, .demo-layout {display: grid; grid-template-columns: 39% 54%; align-items: center; justify-content: space-between}
-.feature-options {display: grid; gap: 10px}
-.feature-options button {display: grid; grid-template-columns: auto 1fr auto; text-align: left; align-items: center; gap: 18px; padding: 25px 20px; border-radius: 22px; transition: background-color .25s}
-.feature-options button:hover {background: #f6fafe}
-.feature-options button[aria-pressed=true] {background: #eef6ff}
-.tile {display: grid; place-items: center; color: var(--blue); background: var(--pale); border-radius: 16px; width: 54px; height: 54px; font-size: 22px; align-self: start}
-[aria-pressed=true] .tile {background: var(--blue); color: #fff; box-shadow: 0 4px 10px #136ced20}
-.feature-options strong {font-size: clamp(19px,1.6vw,25px)}
-.feature-options .detail {display: none; color: var(--muted); font-size: 16px; line-height: 1.75; margin-top: 9px}
-.feature-options [aria-pressed=true] .detail {display: block}
-.feature-options button>.icon {color: #6f8aa9}
-.slide {min-height: 410px; position: relative; border-radius: 38px; overflow: hidden; display: flex; align-items: end; padding: 5%; animation: appear .3s ease-out}
-.slide>img {position: absolute; inset: 0; object-fit: cover; width: 100%; height: 100%; z-index: 0}
 @keyframes appear {from {opacity: .45; transform: translateY(5px)}}
-.sample {position: relative; display: flex; align-items: stretch; flex-direction: column; gap: 15px; background-color: #ffffffa6; border-radius: 24px; padding: 24px; min-width: 58%; max-width: 100%; color: #354e69}
-.sample b, .sample div {display: flex; gap: 8px; align-items: center}
-.sample b {font-size: 18px; color: var(--ink)}
-.sample div {color: #075acc; font-weight: 600}
-.sample ol {display: flex; list-style: none; padding: 0; gap: 8px; font-size: 14px; flex-wrap: wrap}
-.sample li {background: white; border-radius: 8px; padding: 7px 9px}
-.sample strong {font-size: 26px}
 .demo {background: linear-gradient(140deg,#eff8ff,#daeeff)}
-.demo-layout {grid-template-columns: 43% 49%}
+.demo-layout {display: grid; grid-template-columns: 43% 49%; align-items: center; justify-content: space-between}
 .demo-copy h2+p {color: var(--muted); font-size: 17px; line-height: 1.8; margin: 24px 0 32px}
 .steps {display: flex; flex-direction: column; gap: 10px; align-items: flex-start}
 .steps button {display: flex; min-height: 50px; align-items: center; gap: 12px; padding: 10px 22px; font-size: 17px; font-weight: 600; color: var(--muted); border-radius: 80px; transition: .2s}
