@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#3a97ee">
   <meta name="description" content="行笺帮你将攻略整理成行程，安排每站的停留和交通时间。临时晚出发，先试算能否赶上预约，再决定怎么调整。">
+  <meta property="og:title" content="行笺 · 行程有变，旅行依然从容。">
+  <meta property="og:description" content="晚出发半小时，还赶得上 10:20 的预约吗？来试试苏州一日游。">
+  <meta property="og:image" content="https://hiupac.github.io/xingjian/assets/suzhou.webp">
+  <meta property="og:url" content="https://hiupac.github.io/xingjian/">
   <title>行笺 · 旅行行程规划助手</title>
   <link rel="icon" href="./assets/brand.svg">
   <link rel="preload" as="image" href="./assets/suzhou.webp">
   <link rel="preload" as="font" type="font/woff2" href="./assets/title.woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./responsive.css">
-  <script type="module" src="./main.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./responsive.css?v=2">
+  <script type="module" src="./main.js?v=2"></script>
 </head>
 <body>
   <header class="site-header" id="header">
@@ -27,6 +31,7 @@
         <a href="#home" aria-current="location">首页</a>
         <a href="#features">功能亮点</a>
         <a href="#demo">行程演示</a>
+        <a href="#android">安卓版</a>
         <a href="#faq">常见问题</a>
       </nav>
       <div class="header-actions">
@@ -40,7 +45,7 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <h1 id="tagline">行程有变，<br>旅行依然<span>从容<svg viewBox="0 0 186 20" aria-hidden="true"><path d="M4 14Q92-6 181 9q5 1 3 5c-1 2-4 2-7 2Q106 6 8 20q-9 1-4-6Z" fill="#ffcd30"/></svg></span>。</h1>
-          <p>导入攻略、规划路线、灵活调整行程。<br>行笺帮你算好每一站的时间，不错过重要预约。</p>
+          <p>把朋友发来的攻略变成一天的路线。<br>行笺帮你算好每一站的时间，留足赴约的余地。</p>
           <div class="hero-buttons">
             <button class="btn primary" data-planner>开始规划 <i data-icon="arrow-right"></i></button>
             <a class="btn glass" href="#demo" id="play-demo"><i data-icon="circle-play"></i> 观看演示</a>
@@ -161,6 +166,60 @@
       </div>
     </section>
 
+    <section id="android" class="android" aria-labelledby="android-heading">
+      <img class="evening" loading="lazy" src="./assets/night.webp" alt="暮色中的苏州水巷，游船驶过石拱桥">
+      <div class="wrap android-layout">
+        <div class="app-intro">
+          <p><i data-icon="smartphone"></i> 行笺安卓版 · 6.0.0</p>
+          <h2 id="android-heading">出发之后，<br>一路有行笺。</h2>
+          <button class="btn glass" id="open-guide" aria-haspopup="dialog"><i data-icon="book-open"></i> 安装与使用</button>
+        </div>
+        <div class="app-tour">
+          <div class="app-preview" aria-live="polite">
+            <div id="reminders" class="app-panel">
+              <div class="notice glass">
+                <img src="./assets/brand.svg" alt="">
+                <div><b>苏州博物馆本馆</b><span>距离 10:20 的预约还有 30 分钟</span></div>
+                <time>09:50</time>
+              </div>
+              <div class="notice glass">
+                <span class="tool-symbol"><i data-icon="cloud-sun"></i></span>
+                <div><b>苏州 · 今日天气</b><span>晴转多云　20° ～ 26°</span></div>
+                <time>07:00</time>
+              </div>
+            </div>
+            <div id="directions" class="app-panel" hidden>
+              <div class="notice glass">
+                <span class="tool-symbol"><i data-icon="navigation"></i></span>
+                <div><b>步行前往平江路</b><span>从当前位置出发，沿途查看步行步骤。</span></div>
+              </div>
+              <div class="notice glass">
+                <span class="tool-symbol"><i data-icon="signpost"></i></span>
+                <div><b>临时换条路？</b><span>可以重新规划，也能切到高德步行导航。</span></div>
+              </div>
+            </div>
+            <div id="expenses" class="app-panel" hidden>
+              <div class="notice glass">
+                <span class="tool-symbol"><i data-icon="ticket"></i></span>
+                <div><b>平江路 · 游船订单</b><span>从截图识别，核对后关联行程。</span></div>
+              </div>
+              <div class="notice glass">
+                <span class="tool-symbol"><i data-icon="wallet"></i></span>
+                <div><b>一起分账 · 游船</b><span>手动记一笔，3 人平摊，每人 ¥40</span></div>
+                <strong>¥120</strong>
+              </div>
+            </div>
+          </div>
+          <div class="glass app-options" role="group" aria-label="查看安卓版功能示例">
+            <button aria-pressed="true" aria-controls="reminders"><i data-icon="bell"></i> 提醒</button>
+            <button aria-pressed="false" aria-controls="directions"><i data-icon="footprints"></i> 步行</button>
+            <button aria-pressed="false" aria-controls="expenses"><i data-icon="receipt-text"></i> 分账</button>
+          </div>
+          <small>功能示意 · 非实时数据</small>
+        </div>
+      </div>
+    </section>
+
     <section class="faq block" id="faq" aria-labelledby="faq-heading">
       <div class="wrap">
         <h2 id="faq-heading">常见问题</h2>
@@ -169,12 +228,16 @@
           <p>可以。点击「开始规划」，导入地名，设定出发、停留、路程和预约时间，就能试算到达时间。在线体验版仅在当前页面计算，不接入地图、天气或账号服务。刷新前记得复制或导出行程。</p>
         </details>
         <details>
+          <summary>行笺支持哪些手机？没有网络也能用吗？<i data-icon="plus"></i></summary>
+          <p>行笺 6.0.0 适用于 Android 8.0 及以上版本。离线也能新建行程、识别地名、手填路程用时、比较方案和查看已存行程。高德地点搜索、地图、路线和天气查询需要联网并配置服务。iPhone 用户可以直接使用本页的在线试算。</p>
+        </details>
+        <details>
           <summary>怎样把朋友发来的攻略变成行程？<i data-icon="plus"></i></summary>
           <p>粘贴一串地名，用逗号、顿号、分号、箭头或换行分隔，例如「拙政园、苏博、平江路」。在网页示例中，「苏博」会填为苏州博物馆本馆，你可以编辑为实际要去的场馆。</p>
         </details>
         <details>
           <summary>晚出发了，怎么判断会不会错过预约？<i data-icon="plus"></i></summary>
-          <p>给有预约的站点填上固定时间，再改动出发时间。行笺会把停留和交通时间都算上，标出提前或迟到的分钟数。你可以缩短上一站的游览时间，再比较结果。预计时间仅供参考，请为排队和安检预留时间。</p>
+          <p>给已预约的站点填上固定时间，再改动出发时间。行笺会算上停留和交通时间，标出提前或迟到的分钟数。试着缩短上一站的游览时间，再比较结果。固定时间不会向场馆提交预约，请提前自行预约并为安检预留时间。</p>
         </details>
         <details>
           <summary>需要一直开着定位吗？<i data-icon="plus"></i></summary>
@@ -188,6 +251,23 @@
     </section>
   </main>
   <footer><span>© 行笺</span><a href="#home">返回顶部 <i data-icon="arrow-up"></i></a></footer>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-body">
+      <div class="dialog-title">
+        <h2 id="guide-title">行笺安卓版 · 安装与使用</h2>
+        <button class="icon-btn" data-close aria-label="关闭使用说明"><i data-icon="x"></i></button>
+      </div>
+      <p class="subtle">版本 6.0.0　适用于 Android 8.0 及以上系统</p>
+      <ol>
+        <li><b>在手机上安装</b><p>使用发布方提供的已签名 APK，在文件管理中打开，核对应用名为「行笺」后安装。本页不提供安装包。</p></li>
+        <li><b>先试一条路线</b><p>打开「行程」→「新建行程」，手动选择城市。导入地名，填好停留、预约和分段用时，就能预览路线，无须开启定位。</p></li>
+        <li><b>按需开启地图和提醒</b><p>在「我的」→「设置与备份」→「高德地图」检查服务配置。要接收出发、预约或天气变化提醒，请在「我的」→「出行提醒」设置时间并允许通知。</p></li>
+        <li><b>换机或更新之前</b><p>在「设置与备份」中导出本机备份。备份包含行程、订单和账目，请妥善保管；如提示签名冲突，先联系发布方，不要直接卸载。</p></li>
+      </ol>
+      <button class="btn primary" id="try-web">先试试网页版 <i data-icon="arrow-right"></i></button>
+    </div>
+  </dialog>
 
   <dialog id="planner" aria-labelledby="planner-title">
     <div class="dialog-body">

@@ -2,7 +2,7 @@ import { schedule, formatTime, parsePlaces } from './schedule.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const icon = name => `<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#${name}"/></svg>`;
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg?v=2#${name}"/></svg>`;
 $$('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
 
 // 导航与功能展示
@@ -19,7 +19,7 @@ function setMenu(open) {
 
 menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target) && $('#navigation').classList.contains('open')) setMenu(false);
+  if (!event.composedPath().includes(menu) && $('#navigation').classList.contains('open')) setMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && $('#navigation').classList.contains('open')) {
@@ -39,14 +39,17 @@ syncHeader();
 window.addEventListener('scroll', syncHeader, { passive: true });
 window.addEventListener('resize', syncHeader);
 
-const features = $$('.feature-options button');
-for (const button of features) {
-  button.onclick = () => {
-    for (const feature of features) {
-      feature.setAttribute('aria-pressed', feature === button);
-      document.getElementById(feature.getAttribute('aria-controls')).hidden = feature !== button;
-    }
-  };
+for (const group of $$('.feature-options, .app-options')) {
+  const buttons = [...group.querySelectorAll('button')];
+  buttons.forEach((button, index) => {
+    button.onclick = () => {
+      group.style.setProperty('--selected', index * 100 + '%');
+      for (const item of buttons) {
+        item.setAttribute('aria-pressed', item === button);
+        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+      }
+    };
+  });
 }
 
 // 演示和在线规划共用同一套时间计算。
@@ -214,13 +217,20 @@ function restoreSample() {
   loadStops(sample);
 }
 restoreSample();
-$$('[data-planner]').forEach(button => {
-  button.onclick = () => {
-    pauseDemo();
-    planner.showModal();
-    planner.scrollTop = 0;
-  };
-});
+function openPlanner() {
+  pauseDemo();
+  planner.showModal();
+  planner.scrollTop = 0;
+}
+$$('[data-planner]').forEach(button => { button.onclick = openPlanner; });
+$('#open-guide').onclick = () => {
+  $('#guide').showModal();
+  $('#guide').scrollTop = 0;
+};
+$('#try-web').onclick = () => {
+  $('#guide').close();
+  openPlanner();
+};
 $$('[data-close]').forEach(button => button.onclick = () => button.closest('dialog').close());
 $$('dialog').forEach(dialog => {
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };

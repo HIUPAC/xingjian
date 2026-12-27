@@ -39,7 +39,7 @@ textarea {width: 100%; resize: vertical; min-height: 42px; max-height: 120px}
 #plan-summary {font-size: 15px; margin-top: 10px; font-weight: 600}
 .dialog-actions {padding-top: 18px; margin-top: 16px; border-top: 1px solid var(--line)}
 #itinerary {width: min(92vw,480px)}
-#itinerary-text {white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font: 15px/1.7 inherit; font-family: inherit; font-size: 15px; line-height: 1.7; color: #264469; margin: 20px 0}
+#itinerary-text {white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font-family: inherit; font-size: 15px; line-height: 1.7; color: #264469; margin: 20px 0}
 .copy-message {font-size: 14px; color: var(--blue); text-align: right}
 .copy-message:not(:empty) {margin-top: 12px}
 
@@ -53,6 +53,9 @@ textarea {width: 100%; resize: vertical; min-height: 42px; max-height: 120px}
   .site-header {padding-top: 16px}
 }
 @media (min-width: 761px) and (max-width: 1120px) {
+  .app-tour {width: 40%}
+  .notice.glass {padding: 16px 12px; gap: 9px}
+  .notice div span {font-size: 13px}
   :root {--bar-width: 89%}
   .hero-inner {width: 85%}
   .showcase {right: 1%}
@@ -67,7 +70,12 @@ textarea {width: 100%; resize: vertical; min-height: 42px; max-height: 120px}
   .wrap {width: 88%}
 }
 @media (min-width: 761px) and (max-width: 950px) {
-  nav {gap: 20px}
+  nav, .floating nav {gap: 16px}
+  .floating nav a {font-size: 15px}
+  .app-tour {width: 43%}
+  .notice img, .tool-symbol {height: 36px; width: 36px}
+  .notice b, .app-options button {font-size: 14px}
+  .notice time {font-size: 12px}
   nav a {font-size: 15px}
   .brand {font-size: 24px}
   .brand svg {width: 35px}
@@ -153,6 +161,22 @@ textarea {width: 100%; resize: vertical; min-height: 42px; max-height: 120px}
   .demo-stop small {font-size: 12px}
   .verdict {font-size: 13px; padding: 12px; gap: 5px}
   .demo-note {font-size: 12px}
+  .android {scroll-margin-top: 0}
+  .android:before {background: linear-gradient(#041532a6,transparent 60%,#04153288)}
+  .evening {object-position: 58% center}
+  .android-layout {flex-direction: column; padding: 90px 0 52px; min-height: 785px; gap: 136px}
+  .app-intro {text-align: center}
+  .app-intro p {font-size: 14px; justify-content: center}
+  .app-intro h2 {font-size: 36px; line-height: 1.22; margin: 16px 0 24px}
+  .app-intro .btn {font-size: 15px; height: 44px; padding: 0 20px}
+  .app-tour {width: min(100%,385px); gap: 12px}
+  .notice.glass {padding: 15px 12px; gap: 10px; border-radius: 20px}
+  .notice b, .app-options button {font-size: 15px}
+  .notice div span {font-size: 13px}
+  .notice time {font-size: 12px}
+  .notice img, .tool-symbol {width: 38px; height: 38px}
+  #guide .dialog-title h2 {font-size: 19px}
+  #guide li p {font-size: 14px}
   .faq h2 {margin-bottom: 22px}
   summary {font-size: 16px; line-height: 1.6; padding: 20px 0}
   details p {font-size: 15px; padding-right: 12px}
@@ -167,6 +191,8 @@ textarea {width: 100%; resize: vertical; min-height: 42px; max-height: 120px}
 @media (max-width: 480px) {
   .hero {height: clamp(834px,100svh,930px)}
   .hero-copy {top: 100px}
+  .hero-copy h1 {font-size: clamp(40px,10.6vw,43px)}
+  .hero-copy p {font-size: clamp(13px,3.55vw,14.5px)}
   .flight {top: 84px}
   .showcase {width: min(60vw,calc((clamp(834px,100svh,930px) - 426px) * .484)); bottom: 59px}
   .dialog-body {padding: 20px 15px}
