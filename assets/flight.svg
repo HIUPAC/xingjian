@@ -1,16 +1,16 @@
 <svg viewBox="0 0 280 156" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="fold" x2=".6" y2="1">
-      <stop stop-color="#fff"/><stop offset="1" stop-color="#cce6ff"/>
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ffe6c7"/>
     </linearGradient>
     <linearGradient id="shade" x2=".5" y2="1">
-      <stop stop-color="#80b0fa"/><stop offset="1" stop-color="#447ecd"/>
+      <stop stop-color="#f49647"/><stop offset="1" stop-color="#c84c0a"/>
     </linearGradient>
   </defs>
   <path d="M3 144C64 135 133 92 98 71c-23-13-48 42 15 42 39 0 74-29 98-60" stroke="#fff" opacity=".95" stroke-width="2.2" stroke-dasharray="7 9" stroke-linecap="round"/>
   <path d="M200 39 274 7l-64 47-10-15Z" fill="url(#shade)"/>
-  <path d="M210 54 274 7l-53 56Z" fill="#acd5ff"/>
+  <path d="M210 54 274 7l-53 56Z" fill="#ffb775"/>
   <path d="M177 24 275 6l-72 38Z" fill="#fff"/>
   <path d="M214 49 275 6l-36 71Z" fill="url(#fold)"/>
-  <path d="m214 49 25 28-26-24Z" fill="#a9d0fd"/>
+  <path d="m214 49 25 28-26-24Z" fill="#ffbd84"/>
 </svg>

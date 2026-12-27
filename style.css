@@ -5,11 +5,15 @@
   font-display: swap;
 }
 :root {
-  --ink: #081f40;
-  --blue: #0966ee;
-  --muted: #587089;
-  --line: #dfebf5;
-  --pale: #ebf5ff;
+  /* 取自行笺 Logo。小字号文字和白字按钮使用较深的橙色。 */
+  --sun: #fd5c11;
+  --sun-action: #d34307;
+  --sun-text: #ae3909;
+  --sun-soft: #fff0e3;
+  --ink: #361c21;
+  --muted: #725b52;
+  --line: #f1e2d8;
+  --sunrise: linear-gradient(#ff782f, #ff994b 23%, #ffbb75 42%, #ffcc9896 57%, #ffdda600 68%, #ffb3504a 96%);
   --display: "XJ Display","PingFang SC","Microsoft YaHei",sans-serif;
   --bar-width: 86%;
   font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
@@ -25,19 +29,19 @@ button, input, textarea {font: inherit}
 button, summary {cursor: pointer}
 button {padding: 0; border: 0; background: none}
 button:disabled {opacity: .45; cursor: default}
-:focus-visible {outline: 3px solid #ffab19; outline-offset: 4px}
+:focus-visible {outline: 3px solid var(--sun-text); outline-offset: 4px}
 img {display: block; max-width: 100%}
 svg {display: block; flex-shrink: 0}
 .icon {width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round}
 .btn, .icon-btn, .text-btn, .glass, .brand {display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0}
 .btn, .text-btn {font-weight: 600; gap: .6em}
 .icon-btn {height: 42px; width: 42px; border-radius: 50%}
-.text-btn {font-size: 14px; color: var(--blue); padding: 9px 0}
-.text-btn:hover {color: #023d98}
+.text-btn {font-size: 14px; color: var(--sun-text); padding: 9px 0}
+.text-btn:hover {color: #802403}
 .glass {
   background: linear-gradient(125deg, #ffffff9c, #ffffff64);
   border: 1px solid #ffffffad;
-  box-shadow: inset 1px 1.5px 1.5px #ffffffb0, inset -1px -1px 1px #ffffff65, 0 5px 18px #063b8414;
+  box-shadow: inset 1px 1.5px 1.5px #ffffffb0, inset -1px -1px 1px #ffffff65, 0 5px 18px #8d3f1514;
   backdrop-filter: blur(17px) saturate(145%);
   -webkit-backdrop-filter: blur(17px) saturate(145%);
 }
@@ -50,20 +54,20 @@ svg {display: block; flex-shrink: 0}
   white-space: nowrap;
 }
 .primary {
-  background: linear-gradient(130deg, #1983ff 0%, #0865ff 65%, #1058ee);
+  background: linear-gradient(130deg, var(--sun), var(--sun-action) 34%, #c63b05);
   color: #fff;
-  box-shadow: 0 9px 21px #0050ef35, inset 1px 1px 2px #ffffff63, inset -1px -1px 2px #054acd60;
+  box-shadow: 0 9px 21px #b538083a, inset 1px 1px 2px #ffffff63, inset -1px -1px 2px #a7310d60;
 }
 .btn .icon {stroke-width: 2.2}
 .btn:active {transform: scale(.96)}
 @media (hover:hover) {
-  .btn:hover {transform: translateY(-3px); box-shadow: 0 10px 24px #0359c937, inset 1px 1px 2px #ffffff9c}
+  .btn:hover {transform: translateY(-3px); box-shadow: 0 10px 24px #ad410c37, inset 1px 1px 2px #ffffff9c}
   .glass:hover {background-color: #ffffff5c}
-  .icon-btn:hover {background-color: #d1e6ff75}
+  .icon-btn:hover {background-color: #ffd7b975}
 }
 
 /* 导航在离开首屏后收拢。 */
-.site-header {position: fixed; z-index: 10; width: 100%; top: 0; padding-top: clamp(20px, 3.5vh, 42px); pointer-events: none; color: #fff; transition: padding .3s}
+.site-header {position: fixed; z-index: 10; width: 100%; top: 0; padding-top: clamp(20px, 3.5vh, 42px); pointer-events: none; color: var(--ink); transition: padding .3s}
 .bar, .header-actions, nav {display: flex; align-items: center}
 .bar {
   width: var(--bar-width); max-width: 1400px; margin: auto; height: 52px;
@@ -71,9 +75,9 @@ svg {display: block; flex-shrink: 0}
   transition: width .35s, max-width .35s, padding .35s, background-color .2s, height .35s;
 }
 .brand {font: 800 29px/1 var(--display); gap: 9px; letter-spacing: .04em}
-.brand img {width: 44px; height: auto; border-radius: 28%; box-shadow: 0 2px 7px #1a386d1c}
+.brand img {width: 44px; height: auto; border-radius: 28%; box-shadow: 0 2px 7px #9037071c}
 nav {gap: clamp(28px,3.4vw,64px)}
-nav a {position: relative; font-size: 17px; font-weight: 600; padding: 10px 0; text-shadow: 0 1px 6px #15569a35; white-space: nowrap}
+nav a {position: relative; font-size: 17px; font-weight: 600; padding: 10px 0; white-space: nowrap}
 nav a:after {content: ""; position: absolute; bottom: 0; left: 50%; width: 1.25em; height: 3px; border-radius: 2em; background: currentColor; transform: translateX(-50%) scaleX(0); transition: transform .2s}
 nav a[aria-current]:after, nav a:hover:after {transform: translateX(-50%) scaleX(1)}
 .menu {display: none}
@@ -81,20 +85,25 @@ nav a[aria-current]:after, nav a:hover:after {transform: translateX(-50%) scaleX
 .site-header.floating {padding-top: 14px; color: var(--ink)}
 .floating .bar {
   width: 94%; max-width: 910px; padding: 0 13px 0 26px; height: 68px;
-  background: #ffffffe0; box-shadow: 0 6px 30px #092e581c, inset 0 0 0 1px #fff;
+  background: #ffffffe0; box-shadow: 0 6px 30px #602c121c, inset 0 0 0 1px #fff;
   backdrop-filter: blur(24px) saturate(165%); -webkit-backdrop-filter: blur(24px) saturate(165%);
 }
 .floating .brand {font-size: 23px}
 .floating .brand img {width: 36px}
 .floating nav {gap: clamp(20px, 3vw, 44px)}
 .floating nav a {text-shadow: none; font-size: 16px}
-.floating nav a[aria-current] {color: var(--blue)}
-.floating .nav-cta {background: var(--blue); color: white; border: none; box-shadow: none}
+.floating nav a[aria-current] {color: var(--sun-text)}
+.floating .nav-cta {background: var(--sun-action); color: white; border: none; box-shadow: none}
 
 /* 整幅水乡插画的地平线和文案底线分开定位。 */
 .hero {
   isolate: isolate; position: relative; overflow: hidden;
-  background: #6dbbff url("./assets/suzhou.webp") center bottom / 100% 100% no-repeat;
+  /* 叠加日出色，保留水乡插画的云层、树木与水面纹理。 */
+  background-color: #ffbc77;
+  background-image: linear-gradient(170deg, var(--sun), #ff985cb3 24%, #ffe1bb75 48%, #fff5d200 64%),
+                    var(--sunrise), url("./assets/suzhou.webp");
+  background-position: center bottom; background-size: 100% 100%; background-repeat: no-repeat;
+  background-blend-mode: normal, color, normal;
   height: 100vh; height: 100svh; min-height: 740px; max-height: max(1040px,62vw);
 }
 .hero-inner {position: relative; height: 100%; margin: 0 auto; width: 80%; max-width: 1300px}
@@ -102,16 +111,16 @@ nav a[aria-current]:after, nav a:hover:after {transform: translateX(-50%) scaleX
 h1, h2 {font-family: var(--display); font-weight: 800}
 h1 {
   font-size: clamp(61px, min(5.55vw, 8.65vh), 100px); line-height: 1.22; letter-spacing: -.035em;
-  margin-left: -.035em; color: #061f42;
+  margin-left: -.035em; color: var(--ink);
 }
 h1 span {position: relative; white-space: nowrap}
 h1 span svg {position: absolute; z-index: -1; left: -4%; bottom: -.045em; width: 106%; transform: rotate(-1deg)}
-.hero-copy p {font-size: clamp(17px, min(1.38vw, 2.27vh),23px); color: #193c60; font-weight: 500; line-height: 1.8; margin: clamp(21px,3vh,36px) 0 clamp(27px,4.1vh,52px)}
+.hero-copy p {font-size: clamp(17px, min(1.38vw, 2.27vh),23px); color: #502d28; font-weight: 500; line-height: 1.8; margin: clamp(21px,3vh,36px) 0 clamp(27px,4.1vh,52px)}
 .hero-buttons {display: flex; gap: 17px}
 .hero-buttons .btn {height: clamp(54px,6.9vh,66px); font-size: clamp(17px,1.32vw,21px); min-width: 9.1em}
-.flight {position: absolute; width: 21%; top: 20%; left: 39%; z-index: 1; pointer-events: none; filter: drop-shadow(0 6px 6px #224aa01a); animation: glide 6s ease-in-out infinite}
+.flight {position: absolute; width: 21%; top: 20%; left: 39%; z-index: 1; pointer-events: none; filter: drop-shadow(0 6px 6px #a84c0e30); animation: glide 6s ease-in-out infinite}
 @keyframes glide {50% {transform: translate(5px,-6px) rotate(2deg)}}
-.explore {position: absolute; bottom: 3.2%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; left: calc(50% - 22px); color: white; background: #0b508e36; backdrop-filter: blur(8px); transition: transform .25s}
+.explore {position: absolute; bottom: 3.2%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; left: calc(50% - 22px); color: white; background: #73300850; backdrop-filter: blur(8px); transition: transform .25s}
 .explore .icon {width: 25px; height: 25px}
 .explore:hover {transform: translateY(4px)}
 
@@ -120,8 +129,8 @@ h1 span svg {position: absolute; z-index: -1; left: -4%; bottom: -.045em; width:
 .phone {
   width: 100%; aspect-ratio: 1 / 2.025; position: relative;
   padding: 3.25cqw; border-radius: 15.8cqw;
-  color: #101b2a; background: #090b10; border: .28cqw solid #45556d;
-  box-shadow: 0 2px 2px #8197aa, 1px 5px 10px #031d4530, 4px 30px 52px -10px #00244865;
+  color: #2c2020; background: #090b10; border: .28cqw solid #45556d;
+  box-shadow: 0 2px 2px #8197aa, 1px 5px 10px #54271030, 4px 30px 52px -10px #5324115c;
 }
 .phone:before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.35cqw;
@@ -143,40 +152,40 @@ h1 span svg {position: absolute; z-index: -1; left: -4%; bottom: -.045em; width:
 .phone-head .icon-btn {width: 11cqw; height: 11cqw; font-size: 4.6cqw}
 .phone-head button:first-child .icon {width: 7cqw; height: 7cqw}
 .map {width: 100%; position: absolute; top: 23.8cqw; mask-image: linear-gradient(transparent,#000 14%)}
-.phone-sheet {position: absolute; top: 46.2%; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 7.6cqw 7.6cqw 0 0; padding: 6cqw 5cqw 0; box-shadow: 0 -1.5cqw 4cqw #304e751a}
+.phone-sheet {position: absolute; top: 46.2%; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 7.6cqw 7.6cqw 0 0; padding: 6cqw 5cqw 0; box-shadow: 0 -1.5cqw 4cqw #7331141a}
 .phone-sheet:before, .phone-sheet:after {content:""; position:absolute; left:50%; transform: translateX(-50%); border-radius: 1cqw}
 .phone-sheet:before {width: 9cqw; height: 1cqw; background: #d8dce1; top: 2.7cqw}
 .phone-sheet:after {width: 32cqw; height: 1.2cqw; background: black; bottom: 2.2cqw}
 .sheet-head {justify-content: space-between; font-size: 5cqw; padding-bottom: 2.6cqw}
-.sheet-head span {font: 500 3.55cqw Arial,sans-serif; color: #505e6e; gap: 1.2cqw}
+.sheet-head span {font: 500 3.55cqw Arial,sans-serif; color: #685850; gap: 1.2cqw}
 .sheet-head .icon {color: #f8ad12; fill: #ffbe20; stroke-width: 2.3; width: 5cqw; height: 5cqw}
 .phone-place {position: relative; height: 17cqw; gap: 7cqw}
-.phone-place time {font: 600 4.2cqw Arial,sans-serif; color: #1f2a40; width: 12cqw; align-self: flex-start; margin-top: 2.7cqw}
-.phone-place:before {content:""; position: absolute; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--blue); left: 14.2cqw; top: 3.6cqw; box-shadow: 0 0 0 .8cqw #e0eeff}
-.phone-place small {display: block; color: #768397; font-size: 3.4cqw; line-height: 1.25; margin-top: 1cqw}
-.phone-place .fixed {color: var(--blue); gap: .65cqw}
+.phone-place time {font: 600 4.2cqw Arial,sans-serif; color: #382421; width: 12cqw; align-self: flex-start; margin-top: 2.7cqw}
+.phone-place:before {content:""; position: absolute; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--sun); left: 14.2cqw; top: 3.6cqw; box-shadow: 0 0 0 .8cqw #ffe3ce}
+.phone-place small {display: block; color: #7b6961; font-size: 3.4cqw; line-height: 1.25; margin-top: 1cqw}
+.phone-place .fixed {color: var(--sun-text); gap: .65cqw}
 .fixed .icon {width: 3.4cqw; height: 3.4cqw}
 .phone-place img {width: 17.2cqw; height: 14.8cqw; object-fit: cover; border-radius: 2.7cqw; margin-left: auto}
-.walking {font-size: 3.1cqw; gap: .9cqw; color: #768397; padding-left: 19cqw; height: 6.3cqw; position: relative}
-.walking:after {content:""; position: absolute; height: 18cqw; top: -9cqw; left: 15.25cqw; border-left: .45cqw dashed #bbd9ff}
-.adjust {background: #126aff; color: white; gap: 1.5cqw; margin-top: 3.1cqw; height: 11.6cqw; border-radius: 6cqw; font-size: 4cqw; font-weight: 600; justify-content: center}
-.adjust:hover {background: #0455ec}
+.walking {font-size: 3.1cqw; gap: .9cqw; color: #7b6961; padding-left: 19cqw; height: 6.3cqw; position: relative}
+.walking:after {content:""; position: absolute; height: 18cqw; top: -9cqw; left: 15.25cqw; border-left: .45cqw dashed #ffc59c}
+.adjust {background: var(--sun-action); color: white; gap: 1.5cqw; margin-top: 3.1cqw; height: 11.6cqw; border-radius: 6cqw; font-size: 4cqw; font-weight: 600; justify-content: center}
+.adjust:hover {background: var(--sun-text)}
 
 /* 产品内容 */
 .block {padding: clamp(88px,9vw,160px) 0; scroll-margin-top: 38px}
 .wrap {width: min(82%,1150px); margin: 0 auto}
-.eyebrow {color: var(--blue); font-weight: 700; letter-spacing: .08em; margin-bottom: 14px}
+.eyebrow {color: var(--sun-text); font-weight: 700; letter-spacing: .08em; margin-bottom: 14px}
 h2 {font-size: clamp(36px,3.5vw,56px); line-height: 1.3; letter-spacing: -.035em}
 @keyframes appear {from {opacity: .45; transform: translateY(5px)}}
-.demo {background: linear-gradient(140deg,#eff8ff,#daeeff)}
+.demo {background: linear-gradient(140deg,#fffbf5,#ffe5c8)}
 .demo-layout {display: grid; grid-template-columns: 43% 49%; align-items: center; justify-content: space-between}
 .demo-copy h2+p {color: var(--muted); font-size: 17px; line-height: 1.8; margin: 24px 0 32px}
 .steps {display: flex; flex-direction: column; gap: 10px; align-items: flex-start}
 .steps button {display: flex; min-height: 50px; align-items: center; gap: 12px; padding: 10px 22px; font-size: 17px; font-weight: 600; color: var(--muted); border-radius: 80px; transition: .2s}
 .steps button:hover {background: #ffffffbd}
 .steps span {font: 600 13px Arial; opacity: .7}
-.steps button[aria-pressed=true] {background: var(--blue); color: white; box-shadow: 0 5px 12px #0861e01b}
-.demo-board {background: #ffffffed; box-shadow: 0 30px 70px #1b588c14; border-radius: 36px; padding: clamp(24px,3.2vw,50px)}
+.steps button[aria-pressed=true] {background: var(--sun-action); color: white; box-shadow: 0 5px 12px #bd3d071f}
+.demo-board {background: #ffffffed; box-shadow: 0 30px 70px #b84a0a1a; border-radius: 36px; padding: clamp(24px,3.2vw,50px)}
 .board-title {display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line)}
 .board-title strong {font-size: 23px}
 .demo-stop {display: flex; align-items: center; gap: 14px; margin-top: 20px}
@@ -185,59 +194,65 @@ h2 {font-size: clamp(36px,3.5vw,56px); line-height: 1.3; letter-spacing: -.035em
 .demo-stop b {font-size: 17px}
 .demo-stop small {display: block; margin-top: 4px; color: var(--muted); font-size: 14px}
 .verdict {padding: 16px; border-radius: 15px; background: #e4f8ee; color: #007453; font-weight: 600; margin-top: 24px; display: flex; gap: 9px; align-items: center; line-height: 1.6}
-.late {color: #b34200; background: #fff2e1}
-.demo-note {text-align: center; font-size: 13px; color: #65798f; margin-top: 18px}
+.late {color: #a52109; background: #ffebe5}
+.demo-note {text-align: center; font-size: 13px; color: var(--muted); margin-top: 18px}
 
 /* 苏州夜景上的安卓功能预览 */
-.android {position: relative; isolation: isolate; background: #0c2956; color: white; scroll-margin-top: 36px}
+.android {position: relative; isolation: isolate; background: #392027; color: white; scroll-margin-top: 36px}
 .evening, .android:before {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2}
-.android:before {content: ""; z-index: -1; background: linear-gradient(90deg,#03143591,transparent 54%,#07153255)}
+.android:before {content: ""; z-index: -1; background: linear-gradient(90deg,#31142296,transparent 54%,#361c1b4d)}
 .android-layout {min-height: clamp(550px,50vw,860px); display: flex; align-items: center; justify-content: space-between}
-.app-intro p {display: flex; align-items: center; gap: 8px; font-weight: 600; color: #e1eeff; letter-spacing: .05em}
-.app-intro h2 {font-family: inherit; font-size: clamp(42px,4.2vw,68px); margin: 20px 0 34px; text-shadow: 0 3px 20px #08235488}
+.app-intro p {display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff2e5; letter-spacing: .05em}
+.app-intro h2 {font-family: inherit; font-size: clamp(42px,4.2vw,68px); margin: 20px 0 34px; text-shadow: 0 3px 20px #3f172088}
 .app-intro .btn {background-color: #fffd; color: var(--ink); height: 50px; font-size: 16px; padding: 0 24px}
 .app-tour {width: min(38%,400px); display: grid; gap: 16px}
 .app-preview {display: grid}
 .app-panel {grid-area: 1/1; display: grid; gap: 11px; align-content: center; animation: appear .35s ease-out}
 .notice.glass {
   padding: 20px 17px; justify-content: start; gap: 13px; border-radius: 24px;
-  background: linear-gradient(125deg, #ffffffef, #eef7ffb8); color: var(--ink); box-shadow: inset 0 1px 2px #fff, 0 8px 28px #03123226;
+  background: linear-gradient(125deg, #ffffffef, #fff2dfb8); color: var(--ink); box-shadow: inset 0 1px 2px #fff, 0 8px 28px #41151626;
 }
 .notice b {font-size: 17px}
-.notice div span {display: block; font-size: 14px; line-height: 1.55; color: #314861; margin-top: 5px}
+.notice div span {display: block; font-size: 14px; line-height: 1.55; color: #56372a; margin-top: 5px}
 .notice img, .tool-symbol {width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0}
-.tool-symbol {display: grid; place-items: center; font-size: 20px; background: linear-gradient(150deg,#11acea,#0568ff); color: white}
+.tool-symbol {display: grid; place-items: center; font-size: 20px; background: linear-gradient(150deg,#ff9b43,var(--sun)); color: white}
 #reminders .tool-symbol {background: linear-gradient(145deg,#ffcd52,#ff8215)}
-#expenses .tool-symbol {background: linear-gradient(145deg,#28cbad,#03987c)}
+#expenses .tool-symbol {background: linear-gradient(145deg,#ff814d,#ce4211)}
 .notice time, .notice strong {margin-left: auto; align-self: flex-start}
-.notice time {font: 14px/1.6 Arial; color: #47586b}
+.notice time {font: 14px/1.6 Arial; color: #685046}
 .app-options {
-  position: relative; padding: 6px; border-radius: 50px; background: #081c404d;
-  box-shadow: inset 1px 1px 2px #fff5, 0 4px 26px #09234d33; border-color: #ffffff70;
+  position: relative; padding: 6px; border-radius: 50px; background: #32181766;
+  box-shadow: inset 1px 1px 2px #fff5, 0 4px 26px #46181933; border-color: #ffffff70;
 }
 .app-options:before {
   content: ""; position: absolute; border-radius: 40px; top: 6px; bottom: 6px; left: 6px;
-  width: calc((100% - 12px)/3); background: linear-gradient(145deg,#fff,#e8f5ffe8);
-  box-shadow: inset 0 1px 2px white, 0 2px 12px #0b274c52;
+  width: calc((100% - 12px)/3); background: linear-gradient(145deg,#fff,#fff0dfe8);
+  box-shadow: inset 0 1px 2px white, 0 2px 12px #491c0652;
   transform: translateX(var(--selected,0%)); transition: transform .4s cubic-bezier(.25,1.35,.55,1);
 }
 .app-options button {flex: 1; position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 40px; font-size: 16px; height: 44px; font-weight: 600; transition: color .25s}
-.app-options [aria-pressed=true] {color: #064388}
-.app-tour small {font-size: 13px; text-align: center; text-shadow: 0 1px 6px #031435,0 1px 3px #031435}
+.app-options [aria-pressed=true] {color: var(--sun-text)}
+.app-tour small {font-size: 13px; text-align: center; text-shadow: 0 1px 6px #321421,0 1px 3px #321421}
 #guide ol {padding-left: 23px}
 #guide li {margin-bottom: 18px}
-#guide li::marker {color: var(--blue); font-weight: bold}
-#guide li p {font-size: 15px; line-height: 1.75; color: #466078; margin: 6px 0 0}
+#guide li::marker {color: var(--sun-text); font-weight: bold}
+#guide li p {font-size: 15px; line-height: 1.75; color: var(--muted); margin: 6px 0 0}
 #guide .primary {width: 100%}
 .faq .wrap {max-width: 820px}
 .faq h2 {text-align: center; margin-bottom: 48px}
 details {border-bottom: 1px solid var(--line)}
 summary {font-weight: 600; font-size: 19px; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 25px 0; list-style: none}
 summary::-webkit-details-marker {display: none}
-summary .icon {color: var(--blue); transition: transform .2s}
+summary .icon {color: var(--sun-text); transition: transform .2s}
 details[open] .icon {transform: rotate(45deg)}
 details p {margin-bottom: 26px; color: var(--muted); line-height: 1.9; padding-right: 42px}
-.end {text-align: center; padding: 60px 0 19vw; background: linear-gradient(white,transparent 60%),url("./assets/suzhou.webp") center bottom / 100% auto; background-color: #e5f5ff; background-repeat: no-repeat}
+.end {
+  text-align: center; padding: 60px 0 19vw;
+  background: linear-gradient(white,transparent 60%), var(--sunrise), url("./assets/suzhou.webp");
+  background-color: var(--sun-soft); background-position: center bottom; background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 56.28vw, 100% auto;
+  background-blend-mode: normal, color, normal;
+}
 .end h2 {margin-bottom: 24px}
 footer {padding: 26px 8%; color: var(--muted); display: flex; justify-content: space-between; font-size: 14px}
 footer a {display: inline-flex; align-items: center; gap: 6px}

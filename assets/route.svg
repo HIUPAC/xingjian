@@ -7,7 +7,7 @@
       <path d="M2 45h48M52 75h35" stroke="#fff" stroke-width="3"/>
     </pattern>
     <g id="pin">
-      <path d="M0 1c-2 0-14-13.3-14-22a14 14 0 0 1 28 0C14-12.3 2 1 0 1Z" fill="#116bff" stroke="white" stroke-width="2.3"/>
+      <path d="M0 1c-2 0-14-13.3-14-22a14 14 0 0 1 28 0C14-12.3 2 1 0 1Z" fill="#ed500c" stroke="white" stroke-width="2.3"/>
     </g>
     <path id="walk" d="M199 101l3 13q1 6-5 7l-48 7q-5 1-4 6l4 24q1 4 6 3l34-5q6-1 7 4l5 38q1 6 6 5l35-5q5-1 6 5l4 24"/>
   </defs>
@@ -28,7 +28,7 @@
   </g>
   <g stroke-linecap="round" stroke-linejoin="round">
     <use href="#walk" stroke="#fff" stroke-width="9"/>
-    <use href="#walk" stroke="#1775ff" stroke-width="5.5"/>
+    <use href="#walk" stroke="#fd5c11" stroke-width="5.5"/>
   </g>
   <use href="#pin" x="199" y="102"/>
   <use href="#pin" x="149" y="159"/>
@@ -36,7 +36,7 @@
   <g font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#fff" text-anchor="middle">
     <text x="199" y="87">1</text><text x="149" y="144">2</text><text x="252" y="212">3</text>
   </g>
-  <g font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="bold" fill="#20344d" stroke="white" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+  <g font-family="Microsoft YaHei,sans-serif" font-size="13" font-weight="bold" fill="#48261d" stroke="white" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
     <text x="219" y="88">拙政园</text><text x="128" y="151" text-anchor="end">苏州博物馆</text><text x="272" y="209">平江路</text>
   </g>
 </svg>

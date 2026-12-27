@@ -3,13 +3,13 @@
   position: relative;
   --unit: 100vh;
   --unit: 100svh;
-  --accent: #0868f0;
-  --tint: #e9f5ff;
-  --halo: #badfff;
+  --accent: var(--sun-action);
+  --tint: #fff4e9;
+  --halo: #ffbc7f;
   --enter: 13%;
 }
-.story[data-page="route"] {--accent: #008267; --tint: #e5f9f2; --halo: #a1e8d7}
-.story[data-page="versions"] {--accent: #dc5415; --tint: #fff3e6; --halo: #ffd2a4}
+.story[data-page="route"] {--accent: #bc5205; --tint: #fff8df; --halo: #ffce68}
+.story[data-page="versions"] {--accent: #ca3b09; --tint: #ffece3; --halo: #ffa97d}
 .story[data-direction="up"] {--enter: -13%}
 .features {height: calc(var(--unit) * 3.2)}
 .feature-stage, .device-viewport {
@@ -44,8 +44,8 @@
 }
 .chapter {display: flex; align-items: center; gap: 9px; bottom: calc(100% + .95em); color: var(--accent); font-weight: 700}
 .chapter span {font: 600 .8em/1 Arial,sans-serif; letter-spacing: .08em; border-left: 1px solid currentColor; padding-left: 14px; margin-left: 5px}
-.detail {display: block; top: calc(100% + .85em); color: #38516b; max-width: 24em; line-height: 1.85}
-.feature-options [aria-pressed="false"] {color: #64788d; width: fit-content}
+.detail {display: block; top: calc(100% + .85em); color: #624637; max-width: 24em; line-height: 1.85}
+.feature-options [aria-pressed="false"] {color: #80685c; width: fit-content}
 .feature-options [aria-pressed="false"]:hover {color: var(--accent)}
 .feature-options [aria-pressed="false"] :is(.chapter,.detail) {opacity: 0; pointer-events: none; translate: 0 12px; transition-delay: 0s}
 .feature-options [data-offset="-2"] {transform: translate(-8%,-27vh) rotate(-12deg) scale(.62)}
@@ -62,7 +62,7 @@
 .slide:after {content: ""; position: absolute; bottom: 2.2cqw; left: 30.5cqw; width: 32cqw; height: 1.2cqw; background: black; border-radius: 1cqw}
 @keyframes enter-screen {from {opacity: .1; transform: translateY(var(--enter)) scale(.97)}}
 @keyframes lift-item {from {opacity: 0; transform: translateY(var(--enter))}}
-.slide small {display: block; font-size: 3.45cqw; color: #64768d; margin-top: 1cqw; font-weight: 400}
+.slide small {display: block; font-size: 3.45cqw; color: var(--muted); margin-top: 1cqw; font-weight: 400}
 .app-title, .view-caption, .paste-note, .spots li, .leg, .choice, .booking div, .recognised, .screen-action {display: flex; align-items: center}
 .app-title {justify-content: space-between; font-size: 5cqw; font-weight: 700; height: 13cqw}
 .app-title .icon:last-child {color: var(--accent); width: 5.4cqw}
@@ -77,12 +77,12 @@
 .paste-note {margin-top: 4cqw; background: var(--tint); gap: 3cqw; padding: 3cqw; border-radius: 5cqw; line-height: 1.6}
 .paste-note img {width: 21cqw; height: 22cqw; object-fit: cover; border-radius: 3cqw}
 .paste-note small {margin: 0 0 1cqw}
-.recognised {font-size: 3.6cqw; gap: 1cqw; color: var(--blue); margin: 3cqw 0 0 1cqw}
+.recognised {font-size: 3.6cqw; gap: 1cqw; color: var(--sun-text); margin: 3cqw 0 0 1cqw}
 .spots {margin: 0; padding: 0}
 .spots li, .leg {gap: 3.4cqw; height: 25cqw; font-weight: 600}
-.spots li+li, .leg+.leg {border-top: 1px solid #e7edf4}
+.spots li+li, .leg+.leg {border-top: 1px solid var(--line)}
 .spots img {width: 17cqw; height: 16cqw; border-radius: 3.5cqw; object-fit: cover}
-.spots .icon {margin-left: auto; color: white; fill: var(--blue); width: 6.5cqw; height: 6.5cqw}
+.spots .icon {margin-left: auto; color: white; fill: var(--sun); width: 6.5cqw; height: 6.5cqw}
 .spots li, .leg, .choice {animation: lift-item .48s .08s ease-out both}
 .spots li:nth-child(2), .leg+.leg, .choice.best {animation-delay: .15s}
 .spots li:nth-child(3) {animation-delay: .22s}
@@ -92,10 +92,10 @@
 .leg .icon {padding: 2.7cqw; background: var(--tint); width: 11cqw; height: 11cqw; color: var(--accent); border-radius: 50%}
 .booking {position: relative; border-radius: 5cqw; overflow: hidden; margin-top: 3cqw}
 .booking img {width: 100%; height: 48cqw; object-fit: cover}
-.booking div {position: absolute; inset: auto 0 0; padding: 10cqw 3.5cqw 3.5cqw; gap: 1.5cqw; color: white; font-weight: 600; background: linear-gradient(transparent,#071e40ef)}
-.choice {justify-content: space-between; flex-wrap: wrap; border-radius: 4cqw; background: #f3f6fb; margin: 3.5cqw 0 0; padding: 5.5cqw 4cqw}
+.booking div {position: absolute; inset: auto 0 0; padding: 10cqw 3.5cqw 3.5cqw; gap: 1.5cqw; color: white; font-weight: 600; background: linear-gradient(transparent,#311915ef)}
+.choice {justify-content: space-between; flex-wrap: wrap; border-radius: 4cqw; background: #fff4ee; margin: 3.5cqw 0 0; padding: 5.5cqw 4cqw}
 .choice small {width: 100%; margin-top: 2cqw}
-.choice span {color: #bb440b; font-size: 3.6cqw}
+.choice span {color: #a52109; font-size: 3.6cqw}
 .choice.best {background: #e4f9ef; box-shadow: inset 0 0 0 1px #a7e6cd}
 .best span {color: #027359}
 
@@ -105,7 +105,7 @@
   position: absolute; display: flex; align-items: center; gap: 1.8cqw;
   padding: 3.8cqw 5cqw; border-radius: 12cqw; color: white; background: var(--accent);
   font-size: 4.6cqw; font-weight: 600; white-space: nowrap;
-  box-shadow: 0 3cqw 7cqw #052c5422, inset 0 1px 6px #ffffff85;
+  box-shadow: 0 3cqw 7cqw #9e3f1229, inset 0 1px 6px #ffffff85;
   animation: pop-bubble .55s .15s cubic-bezier(.16,.95,.3,1.3) both;
 }
 .bubble:first-child {left: -39%; top: 23%; rotate: -7deg}
@@ -169,7 +169,7 @@
   }
   .feature-options strong {font-size: clamp(24px,6.7vw,33px)}
   .feature-options [aria-pressed=true] .detail {
-    top: calc(100% + clamp(56px,14vw,68px)); color: #38516b; font-size: clamp(13px,3.6vw,16px);
+    top: calc(100% + clamp(56px,14vw,68px)); color: #624637; font-size: clamp(13px,3.6vw,16px);
     line-height: 1.65; text-wrap: pretty; text-align: start;
   }
   .feature-slides {transition: width .42s, bottom .42s}
